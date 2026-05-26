@@ -15,7 +15,7 @@ author: "arahansa"
 
 1. [언어 & 런타임](./docs/01-language-runtime.md)
 2. [브라우저 & 웹 플랫폼](./docs/02-browser-web-platform.md)
-3. [HTML 심화](./docs/03-html-advanced.md)
+3. [HTML 심화](./docs/03-html/README.md)
 4. [CSS 심화](./docs/04-css-advanced.md)
 5. [프레임워크 심화](./docs/05-framework-advanced.md)
 6. [상태 & 데이터 페칭](./docs/06-state-data-fetching.md)
