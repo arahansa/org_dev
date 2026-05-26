@@ -1,5 +1,5 @@
 ---
-version: "1.0"
+version: "1.1"
 created: "2026-05-26"
 updated: "2026-05-26"
 author: "arahansa"
@@ -127,6 +127,45 @@ WebApp.initData;                     // raw string (서버 검증용으로 그�
 ```
 
 - `start_param`: `https://t.me/<bot>/<app>?startapp=<value>` 형태로 들어온 값. **초대코드** 전달에 흔히 사용.
+
+### 3.4 WebAppUser 타입 상세
+
+`initDataUnsafe.user`(및 서버 검증 후 `initData`의 `user`)는 다음 필드를 가집니다.
+대부분 **Optional**이므로, 코드에서 `username`·`last_name` 등에 접근할 때는 항상 존재 여부를 확인하세요.
+(출처: [Telegram Bots — WebApp 공식 문서 / WebAppUser](https://core.telegram.org/bots/webapps#webappuser))
+
+| 필드 | 타입 | Optional | 설명 |
+| --- | --- | --- | --- |
+| `id` | Integer | ❌ | 사용자/봇의 고유 식별자. **32비트를 초과**할 수 있으나 64비트 정수 또는 배정밀도(double) 부동소수점으로 안전하게 표현 가능 |
+| `is_bot` | Boolean | ✅ | 이 사용자가 봇이면 `true`. (receiver 필드에서만 반환) |
+| `first_name` | String | ❌ | 사용자/봇의 이름(given name) |
+| `last_name` | String | ✅ | 사용자/봇의 성(last name) |
+| `username` | String | ✅ | `@handle` 식별자 |
+| `language_code` | String | ✅ | 사용자 언어의 IETF 언어 태그(예: `ko`, `en`). (user 필드에서만 반환) |
+| `is_premium` | Boolean | ✅ | 텔레그램 프리미엄 구독 여부 |
+| `added_to_attachment_menu` | Boolean | ✅ | 사용자가 이 봇을 첨부 메뉴(attachment menu)에 추가했는지 여부 |
+| `allows_write_to_pm` | Boolean | ✅ | 사용자가 봇의 다이렉트 메시지 전송을 허용했는지 여부 |
+| `photo_url` | String | ✅ | 사용자 프로필 사진 URL (`.jpeg` 또는 `.svg`) |
+
+> `@twa-dev/types`의 `WebAppUser` 타입이 위 필드들을 반영합니다.
+> 필수 필드는 `id`, `first_name` 둘뿐이며 나머지는 환경/권한에 따라 누락될 수 있습니다.
+
+TypeScript에서 직접 타입을 명시한다면 다음과 같습니다.
+
+```ts
+interface WebAppUser {
+  id: number;                        // 필수 — 64비트 정수 안전
+  first_name: string;                // 필수
+  is_bot?: boolean;
+  last_name?: string;
+  username?: string;
+  language_code?: string;            // 예: 'ko', 'en'
+  is_premium?: boolean;
+  added_to_attachment_menu?: boolean;
+  allows_write_to_pm?: boolean;
+  photo_url?: string;
+}
+```
 
 ---
 
@@ -422,5 +461,6 @@ export default function App({ Component, pageProps }: AppProps) {
 ## 참고 링크
 
 - 텔레그램 공식 Mini Apps 문서: https://core.telegram.org/bots/webapps
+- WebAppUser 필드 정의: https://core.telegram.org/bots/webapps#webappuser
 - `@twa-dev/sdk`: https://github.com/twa-dev/SDK
 - TonConnect: https://docs.ton.org/develop/dapps/ton-connect/overview
